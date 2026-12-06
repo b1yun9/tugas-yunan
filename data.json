@@ -1,0 +1,139 @@
+{
+  "lab": {
+    "namaLab": "Lab - Yunan",
+    "jurusan": "Teknik Komputer dan Jaringan (TKJ)",
+    "pengelola": "Hudsanindra Yunanto",
+    "kelas": "12 TKJ 2",
+    "absen": "15"
+  },
+  "perangkat": [
+    {
+      "id": "YN-001",
+      "nama": "Cisco Catalyst 2960-X 24 Port",
+      "kategori": "Switch",
+      "kondisi": "Baik",
+      "jumlah": 2,
+      "catatan": "Switch utama rack praktikum VLAN & STP."
+    },
+    {
+      "id": "YN-002",
+      "nama": "MikroTik RB750Gr3 (hEX)",
+      "kategori": "Router",
+      "kondisi": "Baik",
+      "jumlah": 10,
+      "catatan": "Unit router praktikum routing dinamis OSPF & hotspot."
+    },
+    {
+      "id": "YN-003",
+      "nama": "Cisco ISR 4321 Integrated Router",
+      "kategori": "Router",
+      "kondisi": "Baik",
+      "jumlah": 1,
+      "catatan": "Router gateway simulasi WAN antar lab."
+    },
+    {
+      "id": "YN-004",
+      "nama": "MikroTik CRS326-24G-2S+RM",
+      "kategori": "Switch",
+      "kondisi": "Baik",
+      "jumlah": 1,
+      "catatan": "Core switch uplink SFP+ 10G ke server rack."
+    },
+    {
+      "id": "YN-005",
+      "nama": "Ubiquiti UniFi U6 Lite AP",
+      "kategori": "Wireless / AP",
+      "kondisi": "Baik",
+      "jumlah": 3,
+      "catatan": "Access point dual-band area praktikum WLAN."
+    },
+    {
+      "id": "YN-006",
+      "nama": "Dell PowerEdge R240 Rack Server",
+      "kategori": "Server",
+      "kondisi": "Baik",
+      "jumlah": 1,
+      "catatan": "Server Debian & Proxmox untuk praktikum sysadmin."
+    },
+    {
+      "id": "YN-007",
+      "nama": "Fusion Splicer AI-9 Fiber Optic",
+      "kategori": "Alat Ukur & FO",
+      "kondisi": "Baik",
+      "jumlah": 1,
+      "catatan": "Lengkap dengan cleaver & stripper di hardcase."
+    },
+    {
+      "id": "YN-008",
+      "nama": "Optical Power Meter (OPM) & VFL",
+      "kategori": "Alat Ukur & FO",
+      "kondisi": "Perlu Perawatan",
+      "jumlah": 2,
+      "catatan": "1 unit konektor SC agak longgar, perlu kalibrasi ulang."
+    },
+    {
+      "id": "YN-009",
+      "nama": "TP-Link TL-SG1016D 16-Port Switch",
+      "kategori": "Switch",
+      "kondisi": "Rusak",
+      "jumlah": 1,
+      "catatan": "Port 9-12 mati total dan adaptor power drop."
+    },
+    {
+      "id": "YN-010",
+      "nama": "PC Workstation Praktikum (Core i5)",
+      "kategori": "PC & Client",
+      "kondisi": "Baik",
+      "jumlah": 18,
+      "catatan": "Dual NIC untuk simulasi Linux router & client."
+    },
+    {
+      "id": "YN-011",
+      "nama": "MikroTik RB941-2nD (hAP lite)",
+      "kategori": "Router",
+      "kondisi": "Rusak",
+      "jumlah": 2,
+      "catatan": "Bootloop & port ether1 tidak terdeteksi link."
+    },
+    {
+      "id": "YN-012",
+      "nama": "LAN Cable Tester & Crimping Kit",
+      "kategori": "Perkakas",
+      "kondisi": "Perlu Perawatan",
+      "jumlah": 6,
+      "catatan": "2 tang crimping mata pisau perlu diganti."
+    },
+    {
+      "id": "YN-013",
+      "nama": "MikroTik RB4011iGS+RM",
+      "kategori": "Router",
+      "kondisi": "Baik",
+      "jumlah": 2,
+      "catatan": "Router core 10-port Gigabit untuk praktikum BGP & MPLS."
+    },
+    {
+      "id": "YN-014",
+      "nama": "Ruijie Reyee RG-RAP2200(F) AP",
+      "kategori": "Wireless / AP",
+      "kondisi": "Baik",
+      "jumlah": 2,
+      "catatan": "Access point ceiling untuk simulasi roaming & voucher."
+    },
+    {
+      "id": "YN-015",
+      "nama": "APC Smart-UPS 1500VA Rackmount",
+      "kategori": "Lainnya",
+      "kondisi": "Perlu Perawatan",
+      "jumlah": 1,
+      "catatan": "Baterai cadangan perlu diganti karena durasi backup menurun."
+    },
+    {
+      "id": "YN-016",
+      "nama": "Patch Panel Cat6 24-Port & Rack 12U",
+      "kategori": "Lainnya",
+      "kondisi": "Baik",
+      "jumlah": 2,
+      "catatan": "Terpasang rapi di rack praktikum kabel terstruktur."
+    }
+  ]
+}

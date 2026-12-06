@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab - Yunan — Inventaris Lab TKJ</title>
+  <meta
+    name="description"
+    content="Sistem Inventaris Perangkat Jaringan Lab - Yunan - 12 TKJ 2 oleh Hudsanindra Yunanto."
+  />
+
+  <!-- Favicon & App Icon -->
+  <link rel="icon" type="image/png" href="images/logo-yunan.png" />
+  <link rel="apple-touch-icon" href="images/logo-yunan.png" />
+
+  <!-- Google Fonts: Poppins & Roboto (Clean Professional) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome 6 Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body class="is-loading">
+  <!-- Page Loading Screen -->
+  <div id="pageLoader" class="page-loader" role="status" aria-live="polite" aria-label="Memuat halaman">
+    <div class="loader-box">
+      <div class="loader-logo-wrap">
+        <span class="loader-ring" aria-hidden="true"></span>
+        <img src="images/logo-yunan.png" alt="Logo Lab - Yunan" class="loader-logo" />
+      </div>
+      <div class="loader-title">Lab - Yunan</div>
+      <div class="loader-status" id="loaderStatus">Menyiapkan data inventaris perangkat...</div>
+      <div class="loader-progress-track">
+        <div class="loader-progress-fill" id="loaderProgressFill"></div>
+      </div>
+      <div class="loader-percent" id="loaderPercent">0%</div>
+    </div>
+  </div>
+  <!-- Top Navigation Header (Full Width) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="Beranda Lab - Yunan">
+        <span class="brand-icon">
+          <img src="images/logo-yunan.png" alt="Logo Lab - Yunan" class="brand-logo-img" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Lab - Yunan</span>
+          <span class="brand-subtitle">Inventaris Perangkat TKJ</span>
+        </span>
+      </a>
+
+      <!-- Hamburger Button (Mobile) -->
+      <button
+        type="button"
+        id="hamburgerBtn"
+        class="hamburger-btn"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="headerNav"
+      >
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <!-- Desktop Submenu / Mobile Collapsible Menu -->
+      <nav id="headerNav" class="header-nav" aria-label="Menu utama">
+        <ul class="nav-links">
+          <li>
+            <a href="#statistik" class="nav-link">
+              <i class="fa-solid fa-chart-simple"></i>
+              <span>Statistik</span>
+            </a>
+          </li>
+          <li>
+            <a href="#daftar-perangkat" class="nav-link">
+              <i class="fa-solid fa-server"></i>
+              <span>Perangkat</span>
+            </a>
+          </li>
+          <li>
+            <button type="button" id="btnExportJson" class="nav-link nav-btn">
+              <i class="fa-solid fa-file-export"></i>
+              <span>Export JSON</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" id="btnImportJson" class="nav-link nav-btn">
+              <i class="fa-solid fa-file-import"></i>
+              <span>Import JSON</span>
+            </button>
+            <input
+              type="file"
+              id="importJsonInput"
+              accept=".json,application/json"
+              hidden
+            />
+          </li>
+          <li>
+            <button type="button" id="btnResetData" class="nav-link nav-btn">
+              <i class="fa-solid fa-rotate-left"></i>
+              <span>Reset Data</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="header-actions">
+          <div class="student-badge" title="Identitas Developer">
+            <i class="fa-solid fa-user-shield"></i>
+            <span>Hudsanindra Yunanto &bull; 15 / 12 TKJ 2</span>
+          </div>
+          <button type="button" id="btnAddDevice" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i>
+            <span>Tambah Alat</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace (Full-width on Desktop) -->
+  <main id="top" class="main-container">
+    <!-- Lab Overview Bar -->
+    <section class="identity-strip" aria-label="Informasi Laboratorium">
+      <div class="identity-left">
+        <span class="lab-tag">
+          <i class="fa-solid fa-building-shield"></i>
+          Cisco Enterprise Inventory
+        </span>
+        <h1>Dashboard Inventaris &mdash; <span id="labNameLabel">Lab - Yunan</span></h1>
+        <p class="identity-meta">
+          <span><i class="fa-solid fa-laptop-code"></i> Developer : <strong id="ownerLabel">Hudsanindra Yunanto</strong></span>
+          <span><i class="fa-solid fa-graduation-cap"></i> Kelas / Absen: <strong id="classLabel">12 TKJ 2 / No. 15</strong></span>
+        </p>
+      </div>
+      <div class="identity-right">
+        <div class="summary-counters">
+          <div class="counter-chip">
+            <span class="counter-label">Total Item</span>
+            <strong class="counter-value" id="totalItemsCount">0</strong>
+          </div>
+          <div class="counter-chip">
+            <span class="counter-label">Total Unit</span>
+            <strong class="counter-value" id="totalUnitsCount">0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Statistik: Progress Bar Kondisi (% alat baik vs rusak) -->
+    <section id="statistik" class="stats-panel" aria-labelledby="statsHeading">
+      <div class="stats-header">
+        <div>
+          <h2 id="statsHeading">
+            <i class="fa-solid fa-heart-pulse"></i>
+            Statistik Kondisi Perangkat Lab
+          </h2>
+          <p class="stats-subtitle">
+            Persentase kelayakan perangkat jaringan (% Alat Baik vs Perlu Perawatan vs Rusak)
+          </p>
+        </div>
+        <div class="stats-mode-toggle" role="group" aria-label="Basis perhitungan persentase">
+          <button type="button" class="mode-btn active" data-mode="items">Per Jenis Alat</button>
+          <button type="button" class="mode-btn" data-mode="units">Per Total Unit</button>
+        </div>
+      </div>
+
+      <!-- Stacked Comparison Progress Bar -->
+      <div class="overall-progress-block">
+        <div class="overall-progress-top">
+          <span class="overall-label">Rasio Kesehatan Perangkat Keseluruhan</span>
+          <span class="overall-ratio" id="healthRatioLabel">0% Baik &bull; 0% Bermasalah</span>
+        </div>
+        <div
+          class="stacked-progress-track"
+          role="progressbar"
+          aria-label="Rasio kondisi perangkat baik, perlu perawatan, dan rusak"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+          <div class="stacked-segment seg-baik" id="stackedBaik" style="width: 0%"></div>
+          <div class="stacked-segment seg-perawatan" id="stackedPerawatan" style="width: 0%"></div>
+          <div class="stacked-segment seg-rusak" id="stackedRusak" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Individual Condition Progress Bars -->
+      <div class="condition-bars-grid">
+        <div class="condition-bar-card">
+          <div class="condition-bar-head">
+            <span class="condition-title text-baik">
+              <i class="fa-solid fa-circle-check"></i>
+              Kondisi Baik
+            </span>
+            <span class="condition-stat">
+              <strong id="pctBaik">0%</strong>
+              <small id="countBaik">(0)</small>
+            </span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill fill-baik" id="barBaik" style="width: 0%"></div>
+          </div>
+          <p class="condition-desc">Perangkat siap digunakan untuk praktikum TKJ.</p>
+        </div>
+
+        <div class="condition-bar-card">
+          <div class="condition-bar-head">
+            <span class="condition-title text-perawatan">
+              <i class="fa-solid fa-screwdriver-wrench"></i>
+              Perlu Perawatan
+            </span>
+            <span class="condition-stat">
+              <strong id="pctPerawatan">0%</strong>
+              <small id="countPerawatan">(0)</small>
+            </span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill fill-perawatan" id="barPerawatan" style="width: 0%"></div>
+          </div>
+          <p class="condition-desc">Memerlukan pengecekan, kalibrasi, atau servis ringan.</p>
+        </div>
+
+        <div class="condition-bar-card">
+          <div class="condition-bar-head">
+            <span class="condition-title text-rusak">
+              <i class="fa-solid fa-circle-xmark"></i>
+              Kondisi Rusak
+            </span>
+            <span class="condition-stat">
+              <strong id="pctRusak">0%</strong>
+              <small id="countRusak">(0)</small>
+            </span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill fill-rusak" id="barRusak" style="width: 0%"></div>
+          </div>
+          <p class="condition-desc">Tidak berfungsi dan tidak layak untuk kegiatan praktikum.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toolbar: Filter, Search, Sort -->
+    <section id="daftar-perangkat" class="toolbar-panel" aria-label="Filter dan pencarian perangkat">
+      <div class="toolbar-row">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Cari nama perangkat, kode alat, atau catatan..."
+            aria-label="Cari perangkat"
+          />
+        </div>
+
+        <div class="filter-controls">
+          <div class="select-wrap">
+            <label for="categoryFilter" class="sr-only">Filter Kategori</label>
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            <select id="categoryFilter" aria-label="Filter berdasarkan kategori">
+              <option value="ALL">Semua Kategori</option>
+              <option value="Router">Router</option>
+              <option value="Switch">Switch</option>
+              <option value="Wireless / AP">Wireless / AP</option>
+              <option value="Server">Server</option>
+              <option value="PC & Client">PC &amp; Client</option>
+              <option value="Alat Ukur & FO">Alat Ukur &amp; FO</option>
+              <option value="Perkakas">Perkakas</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+
+          <div class="select-wrap">
+            <label for="sortSelect" class="sr-only">Urutkan Data</label>
+            <i class="fa-solid fa-arrow-down-short-wide" aria-hidden="true"></i>
+            <select id="sortSelect" aria-label="Urutkan perangkat">
+              <option value="newest">Terbaru Ditambahkan</option>
+              <option value="id-asc">Kode Alat (A-Z)</option>
+              <option value="name-asc">Nama Alat (A-Z)</option>
+              <option value="units-desc">Unit Terbanyak</option>
+              <option value="condition">Prioritas Kondisi</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar-subrow">
+        <div class="condition-pills" role="group" aria-label="Filter kondisi perangkat">
+          <button type="button" class="pill-btn active" data-condition="ALL">
+            Semua <span class="pill-count" id="pillAllCount">0</span>
+          </button>
+          <button type="button" class="pill-btn" data-condition="Baik">
+            <i class="fa-solid fa-circle-check"></i>
+            Baik <span class="pill-count" id="pillBaikCount">0</span>
+          </button>
+          <button type="button" class="pill-btn" data-condition="Perlu Perawatan">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            Perlu Perawatan <span class="pill-count" id="pillPerawatanCount">0</span>
+          </button>
+          <button type="button" class="pill-btn" data-condition="Rusak">
+            <i class="fa-solid fa-circle-xmark"></i>
+            Rusak <span class="pill-count" id="pillRusakCount">0</span>
+          </button>
+        </div>
+
+        <div class="result-meta" id="resultCountLabel">Menampilkan 0 perangkat</div>
+      </div>
+    </section>
+
+    <!-- Grid Card Container -->
+    <section aria-label="Daftar Kartu Perangkat">
+      <div id="deviceGrid" class="device-grid"></div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">
+          <i class="fa-solid fa-box-open"></i>
+        </div>
+        <h3>Tidak ada perangkat ditemukan</h3>
+        <p>Coba ubah kata kunci pencarian, filter kategori, atau tambahkan perangkat baru.</p>
+        <button type="button" id="btnResetFilters" class="btn btn-outline">
+          <i class="fa-solid fa-filter-circle-xmark"></i>
+          <span>Tampilkan Semua Perangkat</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">
+        <strong>Lab - Yunan</strong> &bull; Inventaris Perangkat TKJ
+      </p>
+      <p class="footer-credit">
+        Hudsanindra Yunanto &bull; 12 TKJ 2 / No. 15
+      </p>
+    </div>
+  </footer>
+
+  <!-- Modal Popup: Tambah / Edit Perangkat -->
+  <div
+    id="deviceModal"
+    class="modal-overlay hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-icon">
+            <i class="fa-solid fa-server"></i>
+          </span>
+          <div>
+            <h2 id="modalTitle">Tambah Perangkat Baru</h2>
+            <p class="modal-subtitle">Isi data inventaris perangkat untuk Lab - Yunan</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="btnCloseModal"
+          class="modal-close-btn"
+          aria-label="Tutup modal"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="deviceForm" class="modal-body" novalidate>
+        <input type="hidden" id="deviceIdInput" />
+
+        <div class="form-group">
+          <label for="deviceNameInput">
+            Nama Alat <span class="required-mark">*</span>
+          </label>
+          <input
+            type="text"
+            id="deviceNameInput"
+            placeholder="Contoh: Cisco Catalyst 2960-X 24 Port"
+            maxlength="80"
+            required
+          />
+          <small class="form-error hidden" id="nameError">Nama alat wajib diisi.</small>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="deviceCategoryInput">
+              Kategori <span class="required-mark">*</span>
+            </label>
+            <select id="deviceCategoryInput" required>
+              <option value="">-- Pilih Kategori --</option>
+              <option value="Router">Router</option>
+              <option value="Switch">Switch</option>
+              <option value="Wireless / AP">Wireless / AP</option>
+              <option value="Server">Server</option>
+              <option value="PC & Client">PC &amp; Client</option>
+              <option value="Alat Ukur & FO">Alat Ukur &amp; FO</option>
+              <option value="Perkakas">Perkakas</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+            <small class="form-error hidden" id="categoryError">Kategori wajib dipilih.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="deviceQtyInput">Jumlah (Unit)</label>
+            <input
+              type="number"
+              id="deviceQtyInput"
+              min="1"
+              max="999"
+              value="1"
+              required
+            />
+            <small class="form-error hidden" id="qtyError">Jumlah minimal 1 unit.</small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>
+            Kondisi Perangkat <span class="required-mark">*</span>
+          </label>
+          <div class="condition-radio-group">
+            <label class="condition-radio-option">
+              <input type="radio" name="deviceCondition" value="Baik" checked />
+              <span class="radio-tile tile-baik">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Baik</span>
+              </span>
+            </label>
+            <label class="condition-radio-option">
+              <input type="radio" name="deviceCondition" value="Perlu Perawatan" />
+              <span class="radio-tile tile-perawatan">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <span>Perlu Perawatan</span>
+              </span>
+            </label>
+            <label class="condition-radio-option">
+              <input type="radio" name="deviceCondition" value="Rusak" />
+              <span class="radio-tile tile-rusak">
+                <i class="fa-solid fa-circle-xmark"></i>
+                <span>Rusak</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="deviceNotesInput">Catatan / Keterangan</label>
+          <textarea
+            id="deviceNotesInput"
+            rows="3"
+            maxlength="200"
+            placeholder="Contoh: Digunakan untuk praktikum VLAN atau keterangan kerusakan..."
+          ></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="btnCancelModal" class="btn btn-outline">
+            Batal
+          </button>
+          <button type="submit" id="btnSaveDevice" class="btn btn-primary">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>Simpan Perangkat</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Popup: Konfirmasi Hapus / Reset -->
+  <div
+    id="confirmModal"
+    class="modal-overlay hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirmTitle"
+  >
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-icon modal-icon-danger" id="confirmIconWrap">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </span>
+          <div>
+            <h2 id="confirmTitle">Konfirmasi Hapus</h2>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="btnCloseConfirm"
+          class="modal-close-btn"
+          aria-label="Tutup konfirmasi"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" class="confirm-text">
+          Apakah Anda yakin ingin menghapus data perangkat ini?
+        </p>
+        <div class="modal-footer">
+          <button type="button" id="btnCancelConfirm" class="btn btn-outline">
+            Batal
+          </button>
+          <button type="button" id="btnAcceptConfirm" class="btn btn-danger">
+            Ya, Lanjutkan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
